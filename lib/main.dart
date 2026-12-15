@@ -6,11 +6,13 @@ import 'controlador.dart';
 import 'pantallas.dart';
 import 'tema.dart';
 import 'l10n/app_localizations.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // SQLite en el navegador (necesita web/sqlite3.wasm y web/sqflite_sw.js).
   databaseFactory = databaseFactoryFfiWeb;
+   await initializeDateFormatting('es_ES');
   await ctrl.cargar();
   runApp(const BiblioVozApp());
 }
