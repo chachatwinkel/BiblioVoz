@@ -34,6 +34,9 @@ Future<Uint8List> generarInforme(
     build: (context) => [
       pw.Text('Filtro: $filtro'),
       pw.SizedBox(height: 8),
+      if (lista.isEmpty)
+        pw.Text('Ningún producto cumple el filtro.')
+      else
       pw.TableHelper.fromTextArray(
         headers: ['Código', 'Nombre', 'Categoría', 'Stock', 'Mín.', 'Precio'],
         data: lista
