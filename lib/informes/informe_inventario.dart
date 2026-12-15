@@ -11,6 +11,10 @@ Future<Uint8List> generarInforme(
     PdfPageFormat formato, List<Product> lista, String filtro) async {
   final fecha = DateFormat('dd/MM/yyyy HH:mm', 'es_ES').format(DateTime.now());
 
+  final euros = NumberFormat.currency(locale: 'es_ES', symbol: '€');
+  final unidades = lista.fold<int>(0, (suma, p) => suma + p.stock);
+  final bajos = lista.where((p) => p.stockBajo).length;
+  final total = lista.fold<double>(0, (suma, p) => suma + p.valor);
   final doc = pw.Document();
   doc.addPage(pw.MultiPage(
     pageFormat: formato,
@@ -38,16 +42,19 @@ Future<Uint8List> generarInforme(
         pw.Text('Ningún producto cumple el filtro.')
       else
       pw.TableHelper.fromTextArray(
-        headers: ['Código', 'Nombre', 'Categoría', 'Stock', 'Mín.', 'Precio'],
+                headers: ['Código', 'Nombre', 'Categoría', 'Stock', 'Mín.', 'Precio', 'Valor'],
         data: lista
-            .map((p) => [p.codigo, p.nombre, p.categoria, p.stock, p.stockMinimo, p.precio])
+            .map((p) => [p.codigo, p.nombre, p.categoria, p.stock, p.stockMinimo, p.precio, euros.format(p.valor)])
             .toList(),
       ),
       pw.SizedBox(height: 16),
       pw.Container(
         padding: const pw.EdgeInsets.all(8),
         decoration: pw.BoxDecoration(border: pw.Border.all()),
-        child: pw.Text('Productos: ${lista.length}'),
+                child: pw.Text('Productos: ${lista.length}\n'
+            'Unidades totales: $unidades\n'
+            'Productos con stock bajo: $bajos\n'
+            'Valor total del inventario: ${euros.format(total)}'),
       ),
     ],
   ));
