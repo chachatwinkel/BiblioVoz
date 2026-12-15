@@ -28,6 +28,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navAjustes => 'Ajustes y permisos';
 
   @override
+  String get navInforme => 'Informe de inventario';
+
+  @override
   String get proponerLibroAzar => 'Proponer libro al azar (sacudir / F2)';
 
   @override

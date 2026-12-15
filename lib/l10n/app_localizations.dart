@@ -134,6 +134,12 @@ abstract class AppLocalizations {
   /// **'Ajustes y permisos'**
   String get navAjustes;
 
+  /// No description provided for @navInforme.
+  ///
+  /// In es, this message translates to:
+  /// **'Informe de inventario'**
+  String get navInforme;
+
   /// No description provided for @proponerLibroAzar.
   ///
   /// In es, this message translates to:

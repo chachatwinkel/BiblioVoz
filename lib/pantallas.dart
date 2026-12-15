@@ -7,6 +7,7 @@ import 'controlador.dart';
 import 'db.dart';
 import 'l10n/app_localizations.dart';
 import 'nui.dart';
+import 'informes/pantalla_informe.dart';
 
 // ---------- Utilidades ----------
 
@@ -144,6 +145,11 @@ class _PantallaInicioState extends State<PantallaInicio> {
                   leading: const Icon(Icons.thumbs_up_down),
                   title: Text(t.navValoracion),
                   onTap: () => ir(context, const PantallaValoracion()),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.picture_as_pdf),
+                  title: Text(t.navInforme),
+                  onTap: () => ir(context, const PantallaInforme()),
                 ),
                 ListTile(
                   leading: const Icon(Icons.settings),
