@@ -41,11 +41,29 @@ Future<Uint8List> generarInforme(
       if (lista.isEmpty)
         pw.Text('Ningún producto cumple el filtro.')
       else
-      pw.TableHelper.fromTextArray(
-                headers: ['Código', 'Nombre', 'Categoría', 'Stock', 'Mín.', 'Precio', 'Valor'],
+            pw.TableHelper.fromTextArray(
+        headers: ['Código', 'Nombre', 'Categoría', 'Stock', 'Mín.', 'Precio', 'Valor'],
         data: lista
-            .map((p) => [p.codigo, p.nombre, p.categoria, p.stock, p.stockMinimo, p.precio, euros.format(p.valor)])
+            .map((p) => [
+                  p.codigo,
+                  p.nombre,
+                  p.categoria,
+                  p.stock,
+                  p.stockMinimo,
+                  euros.format(p.precio),
+                  euros.format(p.valor),
+                ])
             .toList(),
+        headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+        cellStyle: const pw.TextStyle(fontSize: 9),
+        cellAlignments: {
+          for (var i = 3; i <= 6; i++) i: pw.Alignment.centerRight,
+        },
+        // La fila 0 es la cabecera; los datos empiezan en la 1.
+        cellDecoration: (columna, dato, fila) =>
+            fila > 0 && lista[fila - 1].stockBajo
+                ? const pw.BoxDecoration(color: PdfColors.red100)
+                : const pw.BoxDecoration(),
       ),
       pw.SizedBox(height: 16),
       pw.Container(
