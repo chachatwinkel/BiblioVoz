@@ -45,6 +45,10 @@ class _PantallaInformeState extends State<PantallaInforme> {
             value: soloBajo,
             onChanged: (v) => setState(() => soloBajo = v),
           ),
+                    Semantics(
+            liveRegion: true, // el lector de pantalla anuncia los cambios
+            child: Text('Productos en el informe: ${lista.length}'),
+          ),
           Expanded(
             child: PdfPreview(
               key: ValueKey(filtro), // se regenera al cambiar el filtro
@@ -53,6 +57,16 @@ class _PantallaInformeState extends State<PantallaInforme> {
               canChangePageFormat: false,
               canChangeOrientation: false,
               canDebug: false,
+              actions: [
+                PdfPreviewAction(
+                  icon: const Icon(Icons.save_alt, semanticLabel: 'Guardar PDF'),
+                  onPressed: (context, build, formato) async {
+                    await Printing.sharePdf(
+                        bytes: await build(formato),
+                        filename: 'informe_inventario.pdf');
+                  },
+                ),
+              ],
             ),
           ),
         ],
