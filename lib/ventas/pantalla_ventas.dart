@@ -44,11 +44,20 @@ class _PantallaVentasState extends State<PantallaVentas> {
       body: FutureBuilder<List<Sale>>(
         future: _ventas,
         builder: (context, snap) {
-          if (snap.hasError) {
-            return Center(child: Text('No se pudieron cargar las ventas.'));
+                   if (snap.hasError) {
+            return Center(
+              child: Semantics(
+                liveRegion: true,
+                child: const Text('No se pudieron cargar las ventas.'),
+              ),
+            );
           }
           if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: 'Cargando ventas',
+              ),
+            );
           }
           final resumen = SalesSummary.from(
             snap.data!,
