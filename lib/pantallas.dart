@@ -8,7 +8,8 @@ import 'db.dart';
 import 'l10n/app_localizations.dart';
 import 'nui.dart';
 import 'informes/pantalla_informe.dart';
-
+import 'ventas/pantalla_ventas.dart';
+import 'ventas/sale_repository.dart';
 // ---------- Utilidades ----------
 
 void ir(BuildContext context, Widget pantalla) =>
@@ -150,6 +151,14 @@ class _PantallaInicioState extends State<PantallaInicio> {
                   leading: const Icon(Icons.picture_as_pdf),
                   title: Text(t.navInforme),
                   onTap: () => ir(context, const PantallaInforme()),
+                ),
+               ListTile(
+                  leading: const Icon(Icons.bar_chart),
+                  title: const Text('Informe de ventas'),
+                  onTap: () => ir(
+                    context,
+                    const PantallaVentas(repositorio: AssetSalesRepository()),
+                  ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.settings),
