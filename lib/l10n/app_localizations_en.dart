@@ -31,6 +31,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navInforme => 'Inventory report';
 
   @override
+  String get navInformes => 'Reports';
+
+  @override
   String get proponerLibroAzar => 'Suggest a random book (shake / F2)';
 
   @override
