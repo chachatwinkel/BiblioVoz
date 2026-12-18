@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../informes/report_template.dart';
 import 'sales_summary.dart';
+import 'dart:math';
 
 class SalesReport extends ReportTemplate {
   final SalesSummary resumen;
@@ -27,6 +28,10 @@ class SalesReport extends ReportTemplate {
     final negrita = pw.TextStyle(fontWeight: pw.FontWeight.bold);
 
     return [
+      pw.Text('Importe por categoría (sin IVA)', style: negrita),
+      pw.SizedBox(height: 6),
+      _grafico(resumen),
+      pw.SizedBox(height: 16),
       for (final g in resumen.grupos) ...[
         // Cabecera del grupo
         pw.Container(
@@ -96,4 +101,51 @@ class SalesReport extends ReportTemplate {
       ),
     ];
   }
+}
+
+/// Marcas "redondas" para el eje Y: 0, 500, 1000... (unas 5 como máximo).
+List<double> _marcasEje(double maximo) {
+  if (maximo <= 0) return [0, 1];
+  final bruto = maximo / 5;
+  final potencia = pow(10, (log(bruto) / ln10).floor()).toDouble();
+  final f = bruto / potencia;
+  final paso = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * potencia;
+  final n = (maximo / paso).ceil();
+  return [for (var i = 0; i <= n; i++) i * paso];
+}
+
+pw.Widget _grafico(SalesSummary resumen) {
+  final euros =
+      NumberFormat.currency(locale: 'es_ES', symbol: '€', decimalDigits: 0);
+  final etiquetas = resumen.grupos.map((g) => g.categoria).toList();
+  final marcas = _marcasEje(resumen.grupos.first.importe);
+
+  return pw.SizedBox(
+    height: 200,
+    child: pw.Chart(
+      grid: pw.CartesianGrid(
+        xAxis: pw.FixedAxis.fromStrings(
+          etiquetas,
+          marginStart: 30,
+          marginEnd: 30,
+          ticks: true,
+        ),
+        yAxis: pw.FixedAxis(
+          marcas,
+          format: (v) => euros.format(v),
+          divisions: true,
+        ),
+      ),
+      datasets: [
+        pw.BarDataSet(
+          color: PdfColors.blueGrey600,
+          width: 28,
+          data: [
+            for (var i = 0; i < resumen.grupos.length; i++)
+              pw.PointChartValue(i.toDouble(), resumen.grupos[i].importe),
+          ],
+        ),
+      ],
+    ),
+  );
 }
