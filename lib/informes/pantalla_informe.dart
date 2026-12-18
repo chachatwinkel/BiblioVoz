@@ -52,7 +52,7 @@ class _PantallaInformeState extends State<PantallaInforme> {
           Expanded(
             child: PdfPreview(
               key: ValueKey(filtro), // se regenera al cambiar el filtro
-              build: (formato) => generarInforme(formato, lista, filtro),
+             build: (formato) => InventoryReport(lista, filtro).build(formato),
               pdfFileName: 'informe_inventario.pdf',
               canChangePageFormat: false,
               canChangeOrientation: false,
